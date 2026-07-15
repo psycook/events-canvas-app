@@ -1,0 +1,638 @@
+Screens:
+  SpeakersScreen:
+    Properties:
+      Fill: =gTheme.Bg
+      OnVisible: |-
+        =Set(gDialogMode, "");
+        Set(locSpeakerDialog, false);
+        Set(locSpeakerSearch, "")
+    Children:
+      - SpkRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =0
+            Fill: =gTheme.Bg
+          Children:
+            - SpkNavRail:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =240
+                  FillPortions: =0
+                  Fill: =gTheme.Surface
+                  BorderColor: =gTheme.Border
+                  BorderThickness: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =8
+                  PaddingTop: =20
+                  PaddingBottom: =20
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - SpkNavTitleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =40
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =8
+                      Children:
+                        - SpkNavTitleIcon:
+                            Control: Icon
+                            Properties:
+                              Icon: =Icon.CalendarBlank
+                              IconColor: =gTheme.Accent
+                              Width: =28
+                              Height: =28
+                              FillPortions: =0
+                              Tooltip: ="Events Organiser"
+                        - SpkNavTitleText:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Events Organiser"
+                              Color: =gTheme.Text
+                              Size: =18
+                              FontWeight: =FontWeight.Bold
+                              FillPortions: =1
+                  - SpkNavBtnDashboard:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Dashboard"
+                        Icon: ="Home"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =gTheme.Accent
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AccessibleLabel: ="Go to Dashboard"
+                        OnSelect: =Navigate(Dashboard)
+                  - SpkNavBtnEvents:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Events"
+                        Icon: ="CalendarBlank"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =gTheme.Accent
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AccessibleLabel: ="Go to Events"
+                        OnSelect: =Navigate(EventsScreen)
+                  - SpkNavBtnSpeakers:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Speakers"
+                        Icon: ="People"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =gTheme.Accent
+                        Height: =48
+                        FillPortions: =0
+                        AccessibleLabel: ="Speakers, current screen"
+                        OnSelect: =Navigate(SpeakersScreen)
+                  - SpkNavBtnVenues:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Venues"
+                        Icon: ="Location"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =gTheme.Accent
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AccessibleLabel: ="Go to Venues"
+                        OnSelect: =Navigate(VenuesScreen)
+                  - SpkNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                  - SpkNavThemeToggle:
+                      Control: ModernButton
+                      Properties:
+                        Text: =If(gDarkMode, "Light mode", "Dark mode")
+                        Icon: =If(gDarkMode, "Sun", "Moon")
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AccessibleLabel: ="Toggle light or dark theme"
+                        OnSelect: |-
+                          =Set(gDarkMode, !gDarkMode);
+                          Set(gTheme, If(gDarkMode, DarkPalette, LightPalette))
+            - SpkContentColumn:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =1
+                  Fill: =gTheme.Bg
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutGap: =20
+                  PaddingLeft: =32
+                  PaddingRight: =32
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                Children:
+                  - SpkHeaderRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =56
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutGap: =12
+                      Children:
+                        - SpkHeaderTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Speakers"
+                              Color: =gTheme.Text
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              FillPortions: =1
+                        - SpkNewSpeakerButton:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="New Speaker"
+                              Icon: ="Add"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =160
+                              FillPortions: =0
+                              AccessibleLabel: ="Create a new speaker"
+                              OnSelect: |-
+                                =Set(gSpkEdit, Blank());
+                                Set(gDialogMode, "New");
+                                Set(locSpeakerDialog, true)
+                  - SpkSearchInput:
+                      Control: ModernTextInput
+                      Properties:
+                        Placeholder: ="Search speakers by name"
+                        FillPortions: =0
+                        Height: =44
+                        Width: =360
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Search speakers by name"
+                        OnChange: =Set(locSpeakerSearch, Self.Text)
+                  - SpkGallery:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =If(
+                            IsBlank(locSpeakerSearch) || locSpeakerSearch = "",
+                            Speakers,
+                            Filter(Speakers, StartsWith(events_name, locSpeakerSearch))
+                          )
+                        WrapCount: =2
+                        TemplateSize: =172
+                        TemplatePadding: =16
+                        FillPortions: =0
+                        Height: =RoundUp(CountRows(Self.AllItems) / 2, 0) * 188
+                        Fill: =RGBA(0, 0, 0, 0)
+                        AccessibleLabel: ="Speaker directory"
+                      Children:
+                        - SpkCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =Parent.TemplateHeight
+                              Fill: =gTheme.Surface
+                              BorderColor: =gTheme.Border
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =14
+                            Children:
+                              - SpkCardAvatar:
+                                  Control: Avatar
+                                  Properties:
+                                    Name: =ThisItem.events_name
+                                    Shape: ='Avatar.Shape'.Circular
+                                    Width: =56
+                                    Height: =56
+                                    FillPortions: =0
+                                    AccessibleLabel: ="Photo of " & ThisItem.events_name
+                              - SpkCardDetails:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                  Children:
+                                    - SpkCardName:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.events_name
+                                          Color: =gTheme.Text
+                                          Size: =16
+                                          FontWeight: =FontWeight.Semibold
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =0
+                                    - SpkCardTitleDept:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: |-
+                                            =ThisItem.events_title & If(
+                                              !IsBlank(ThisItem.events_title) && !IsBlank(ThisItem.events_department),
+                                              " · ",
+                                              ""
+                                            ) & ThisItem.events_department
+                                          Color: =gTheme.TextMuted
+                                          Size: =12
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =0
+                                    - SpkCardBadge:
+                                        Control: Badge
+                                        Properties:
+                                          Content: |-
+                                            =If(
+                                              'Is Internal Speaker (Speakers)'.Yes = ThisItem.events_is_internal_speaker,
+                                              "Internal",
+                                              "External"
+                                            )
+                                          Appearance: ='BadgeCanvas.Appearance'.Filled
+                                          BasePaletteColor: |-
+                                            =If(
+                                              'Is Internal Speaker (Speakers)'.Yes = ThisItem.events_is_internal_speaker,
+                                              gTheme.Accent,
+                                              gTheme.TextMuted
+                                            )
+                                          FontColor: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =0
+                                          AccessibleLabel: |-
+                                            =If(
+                                              'Is Internal Speaker (Speakers)'.Yes = ThisItem.events_is_internal_speaker,
+                                              "Internal speaker",
+                                              "External speaker"
+                                            )
+                                    - SpkCardContact:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Prefers " & Text(ThisItem.events_preferred_contact_method)
+                                          Color: =gTheme.TextMuted
+                                          Size: =12
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =0
+                        - SpkCardButton:
+                            Control: Classic/Button
+                            Properties:
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =Parent.TemplateHeight
+                              Text: =""
+                              Fill: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              OnSelect: |-
+                                =Set(gSpkEdit, ThisItem);
+                                Set(gDialogMode, "Edit");
+                                Set(locSpeakerDialog, true)
+      - SpkDialogHost:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Visible: =locSpeakerDialog
+          Children:
+            - SpkDlgBackdrop:
+                Control: Rectangle
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Fill: =gTheme.Overlay
+                  OnSelect: |-
+                    =Set(locSpeakerDialog, false);
+                    Set(gDialogMode, "")
+            - SpkDlgCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =560
+                  Height: =Min(Parent.Height - 80, 720)
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                  Fill: =gTheme.Surface
+                  DropShadow: =DropShadow.ExtraBold
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  - SpkDlgTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(gDialogMode = "New", "New Speaker", "Edit Speaker")
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        FillPortions: =0
+                  - SpkDlgNameCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgName:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_name
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Speaker name"
+                  - SpkDlgTitleCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Job title"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgTitleField:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_title
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Job title"
+                  - SpkDlgDeptCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Department"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgDepartment:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_department
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Department"
+                  - SpkDlgEmailCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Email"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgEmail:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_email
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Email address"
+                  - SpkDlgPhoneCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Phone"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgPhone:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_phone
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Phone number"
+                  - SpkDlgCompanyCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Company affiliation"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgCompany:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_company_affiliation
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Company affiliation"
+                  - SpkDlgPhotoCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Photo URL"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgPhoto:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_photo_url
+                        FillPortions: =0
+                        Height: =44
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Photo URL"
+                  - SpkDlgBioCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Biography"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgBiography:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSpkEdit.events_biography
+                        Type: =TextInputType.Multiline
+                        FillPortions: =0
+                        Height: =96
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Speaker biography"
+                  - SpkDlgInternalCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Internal speaker"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgInternal:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Speakers].events_is_internal_speaker)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =If(gDialogMode = "Edit", LookUp(Choices([@Speakers].events_is_internal_speaker), Value = gSpkEdit.events_is_internal_speaker))
+                        FillPortions: =0
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Internal speaker"
+                  - SpkDlgContactCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Preferred contact method"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgContactMethod:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Speakers].events_preferred_contact_method)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =If(gDialogMode = "Edit", LookUp(Choices([@Speakers].events_preferred_contact_method), Value = gSpkEdit.events_preferred_contact_method))
+                        FillPortions: =0
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Preferred contact method"
+                  - SpkDlgActiveCaption:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Is active"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - SpkDlgActive:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Speakers].events_is_active)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =If(gDialogMode = "Edit", LookUp(Choices([@Speakers].events_is_active), Value = gSpkEdit.events_is_active))
+                        FillPortions: =0
+                        Fill: =gTheme.Surface
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        AccessibleLabel: ="Is active"
+                  - SpkDlgFooter:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =52
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                      Children:
+                        - SpkDlgCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =gTheme.Text
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              AccessibleLabel: ="Cancel and close dialog"
+                              OnSelect: |-
+                                =Set(locSpeakerDialog, false);
+                                Set(gDialogMode, "")
+                        - SpkDlgSave:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Save"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              AccessibleLabel: ="Save speaker"
+                              OnSelect: |-
+                                =If(gDialogMode = "New",
+                                    Patch(Speakers, Defaults(Speakers),
+                                      {
+                                        events_name: SpkDlgName.Text,
+                                        events_title: SpkDlgTitleField.Text,
+                                        events_department: SpkDlgDepartment.Text,
+                                        events_email: SpkDlgEmail.Text,
+                                        events_phone: SpkDlgPhone.Text,
+                                        events_company_affiliation: SpkDlgCompany.Text,
+                                        events_photo_url: SpkDlgPhoto.Text,
+                                        events_biography: SpkDlgBiography.Text,
+                                        events_is_internal_speaker: SpkDlgInternal.Selected.Value,
+                                        events_preferred_contact_method: SpkDlgContactMethod.Selected.Value,
+                                        events_is_active: SpkDlgActive.Selected.Value
+                                      }
+                                    ),
+                                    Patch(Speakers, gSpkEdit,
+                                      {
+                                        events_name: SpkDlgName.Text,
+                                        events_title: SpkDlgTitleField.Text,
+                                        events_department: SpkDlgDepartment.Text,
+                                        events_email: SpkDlgEmail.Text,
+                                        events_phone: SpkDlgPhone.Text,
+                                        events_company_affiliation: SpkDlgCompany.Text,
+                                        events_photo_url: SpkDlgPhoto.Text,
+                                        events_biography: SpkDlgBiography.Text,
+                                        events_is_internal_speaker: SpkDlgInternal.Selected.Value,
+                                        events_preferred_contact_method: SpkDlgContactMethod.Selected.Value,
+                                        events_is_active: SpkDlgActive.Selected.Value
+                                      }
+                                    )
+                                );
+                                Set(locSpeakerDialog, false);
+                                Set(gDialogMode, "")

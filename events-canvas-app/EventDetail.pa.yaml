@@ -1,0 +1,1695 @@
+Screens:
+  EventDetail:
+    Properties:
+      Fill: =gTheme.Bg
+      OnVisible: |-
+        =Set(gActiveTab, "Overview");
+        Set(gDialogMode, "");
+        Set(locSessionDialog, false);
+        Set(locRegDialog, false);
+        Set(locSupplierDialog, false)
+    Children:
+      - EdtRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+            Fill: =gTheme.Bg
+          Children:
+            - EdtNavRail:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =240
+                  FillPortions: =0
+                  Fill: =gTheme.Surface
+                  BorderColor: =gTheme.Border
+                  BorderThickness: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  PaddingTop: =20
+                  PaddingBottom: =20
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - EdtBrandRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =8
+                        PaddingBottom: =12
+                      Children:
+                        - EdtBrandIcon:
+                            Control: Icon
+                            Properties:
+                              Icon: =Icon.CalendarBlank
+                              IconColor: =gTheme.Accent
+                              Width: =28
+                              Height: =28
+                              FillPortions: =0
+                              Tooltip: ="Events Organiser"
+                        - EdtBrandTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Events Organiser"
+                              Color: =gTheme.Text
+                              Size: =18
+                              FontWeight: =FontWeight.Bold
+                              FillPortions: =1
+                  - EdtNavDashboard:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Dashboard"
+                        Icon: ="Home"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Height: =48
+                        FillPortions: =0
+                        Color: =gTheme.Text
+                        AccessibleLabel: ="Go to Dashboard"
+                        OnSelect: =Navigate(Dashboard)
+                  - EdtNavEvents:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Events"
+                        Icon: ="Calendar"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Height: =48
+                        FillPortions: =0
+                        Color: =gTheme.Text
+                        AccessibleLabel: ="Go to Events"
+                        OnSelect: =Navigate(EventsScreen)
+                  - EdtNavSpeakers:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Speakers"
+                        Icon: ="People"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Height: =48
+                        FillPortions: =0
+                        Color: =gTheme.Text
+                        AccessibleLabel: ="Go to Speakers"
+                        OnSelect: =Navigate(SpeakersScreen)
+                  - EdtNavVenues:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Venues"
+                        Icon: ="Location"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Height: =48
+                        FillPortions: =0
+                        Color: =gTheme.Text
+                        AccessibleLabel: ="Go to Venues"
+                        OnSelect: =Navigate(VenuesScreen)
+                  - EdtNavSpacer:
+                      Control: Rectangle
+                      Properties:
+                        FillPortions: =1
+                        Fill: =RGBA(0, 0, 0, 0)
+                  - EdtThemeToggle:
+                      Control: ModernButton
+                      Properties:
+                        Text: =If(gDarkMode, "Light mode", "Dark mode")
+                        Icon: =If(gDarkMode, "Sunny", "ClearNight")
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Height: =44
+                        FillPortions: =0
+                        Color: =gTheme.Text
+                        AccessibleLabel: ="Toggle light or dark theme"
+                        OnSelect: |-
+                          =Set(gDarkMode, !gDarkMode);
+                          Set(gTheme, If(gDarkMode, DarkPalette, LightPalette))
+            - EdtContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =1
+                  Fill: =gTheme.Bg
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutGap: =20
+                  PaddingLeft: =32
+                  PaddingRight: =32
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                Children:
+                  - EdtEmptyState:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Visible: =IsBlank(gSelectedEvent)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =16
+                        PaddingTop: =80
+                      Children:
+                        - EdtEmptyIcon:
+                            Control: Icon
+                            Properties:
+                              Icon: =Icon.CalendarBlank
+                              IconColor: =gTheme.TextMuted
+                              Width: =56
+                              Height: =56
+                              FillPortions: =0
+                              Tooltip: ="No event selected"
+                        - EdtEmptyTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="No event selected"
+                              Color: =gTheme.Text
+                              Size: =20
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Center
+                              FillPortions: =0
+                        - EdtEmptyBody:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Choose an event from the Events screen to view its workspace."
+                              Color: =gTheme.TextMuted
+                              Size: =14
+                              Align: =Align.Center
+                              AutoHeight: =true
+                              Wrap: =true
+                              FillPortions: =0
+                        - EdtEmptyBackBtn:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Back to Events"
+                              Icon: ="ChevronLeft"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =200
+                              FillPortions: =0
+                              AccessibleLabel: ="Back to Events"
+                              OnSelect: =Navigate(EventsScreen)
+                  - EdtBody:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Visible: =!IsBlank(gSelectedEvent)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =20
+                      Children:
+                        - EdtBackBtn:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Back to Events"
+                              Icon: ="ChevronLeft"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Subtle
+                              Height: =44
+                              Width: =180
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Start
+                              Color: =gTheme.Text
+                              AccessibleLabel: ="Back to Events"
+                              OnSelect: =Navigate(EventsScreen)
+                        - EdtHeaderCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Fill: =gTheme.Surface
+                              BorderColor: =gTheme.Border
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =12
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - EdtHeaderTitleRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutGap: =12
+                                  Children:
+                                    - EdtEventName:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =gSelectedEvent.events_name
+                                          Color: =gTheme.Text
+                                          Size: =28
+                                          FontWeight: =FontWeight.Bold
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =1
+                                    - EdtStatusBadge:
+                                        Control: Badge
+                                        Properties:
+                                          Content: =Text(gSelectedEvent.events_status)
+                                          Appearance: ='BadgeCanvas.Appearance'.Filled
+                                          BasePaletteColor: =StatusColor(Text(gSelectedEvent.events_status))
+                                          FontColor: =gTheme.AccentText
+                                          FillPortions: =0
+                                          AccessibleLabel: ="Event status"
+                              - EdtEventMeta:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =Text(gSelectedEvent.events_start_date_time, "ddd d mmm yyyy") & " – " & Text(gSelectedEvent.events_end_date_time, "d mmm yyyy") & "  ·  " & gSelectedEvent.events_Venue.events_name
+                                    Color: =gTheme.TextMuted
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtCapacityBar:
+                                  Control: Progress
+                                  Properties:
+                                    Value: =CountRows(Filter(Registrations, events_Event.events_eventid = gSelectedEvent.events_eventid))
+                                    Max: =Max(gSelectedEvent.events_max_capacity, 1)
+                                    ProgressColor: ='Progress.ProgressColor'.Brand
+                                    Height: =10
+                                    FillPortions: =0
+                              - EdtCapacityCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =CountRows(Filter(Registrations, events_Event.events_eventid = gSelectedEvent.events_eventid)) & " of " & gSelectedEvent.events_max_capacity & " registered"
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FillPortions: =0
+                        - EdtTabs:
+                            Control: ModernTabList
+                            Properties:
+                              Items: '=Table({Value: "Overview"}, {Value: "Agenda"}, {Value: "Registrations"}, {Value: "Suppliers"}, {Value: "Feedback"})'
+                              Default: '={Value: "Overview"}'
+                              ItemDisplayText: =ThisItem.Value
+                              Color: =gTheme.Text
+                              FillPortions: =0
+                              AccessibleLabel: ="Event section tabs"
+                              OnChange: =Set(gActiveTab, Self.Selected.Value)
+                        - EdtOverviewPanel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Visible: =gActiveTab = "Overview"
+                              FillPortions: =0
+                              Fill: =gTheme.Surface
+                              BorderColor: =gTheme.Border
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =14
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - EdtOverviewHeading:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Overview"
+                                    Color: =gTheme.Text
+                                    Size: =20
+                                    FontWeight: =FontWeight.Semibold
+                                    FillPortions: =0
+                              - EdtOvTheme:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Theme: " & gSelectedEvent.events_theme'
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvSponsor:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Sponsor: " & gSelectedEvent.events_sponsor'
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvAudience:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Audience: " & Text(gSelectedEvent.events_audience_category)'
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvBudget:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Budget / Cost centre: " & gSelectedEvent.events_budget_or_cost_centre'
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvDates:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Dates: " & Text(gSelectedEvent.events_start_date_time, "ddd d mmm yyyy h:mm AM/PM") & " – " & Text(gSelectedEvent.events_end_date_time, "ddd d mmm yyyy h:mm AM/PM")
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvCapacity:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Max capacity: " & gSelectedEvent.events_max_capacity'
+                                    Color: =gTheme.Text
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                              - EdtOvContentLink:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: '="Post-event content: " & gSelectedEvent.events_post_event_content_url'
+                                    Color: =gTheme.TextMuted
+                                    Size: =14
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                        - EdtAgendaPanel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Visible: =gActiveTab = "Agenda"
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                            Children:
+                              - EdtAgendaHeaderRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutGap: =12
+                                  Children:
+                                    - EdtAgendaHeading:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Sessions"
+                                          Color: =gTheme.Text
+                                          Size: =20
+                                          FontWeight: =FontWeight.Semibold
+                                          FillPortions: =1
+                                    - EdtAddSessionBtn:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="+ Session"
+                                          Appearance: =ButtonAppearance.Primary
+                                          BasePaletteColor: =gTheme.Accent
+                                          Height: =44
+                                          Width: =160
+                                          FillPortions: =0
+                                          AccessibleLabel: ="Add a new session"
+                                          OnSelect: |-
+                                            =Set(gSessEdit, Blank());
+                                            Set(gDialogMode, "New");
+                                            Set(locSessionDialog, true)
+                              - EdtSessionsGallery:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    Items: =Filter(Sessions, events_Event.events_eventid = gSelectedEvent.events_eventid)
+                                    TemplateSize: =120
+                                    TemplatePadding: =8
+                                    Height: =Max(CountRows(Self.AllItems), 1) * Self.TemplateHeight
+                                    FillPortions: =0
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    AccessibleLabel: ="Sessions list"
+                                  Children:
+                                    - EdtSessCard:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =112
+                                          Fill: =gTheme.Surface
+                                          BorderColor: =gTheme.Border
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.Regular
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          PaddingTop: =12
+                                          PaddingBottom: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                        Children:
+                                          - EdtSessTopRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                                LayoutGap: =8
+                                              Children:
+                                                - EdtSessName:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      Text: =ThisItem.events_name
+                                                      Color: =gTheme.Text
+                                                      Size: =16
+                                                      FontWeight: =FontWeight.Semibold
+                                                      FillPortions: =1
+                                                - EdtSessTypeBadge:
+                                                    Control: Badge
+                                                    Properties:
+                                                      Content: =Text(ThisItem.events_session_type)
+                                                      Appearance: ='BadgeCanvas.Appearance'.Filled
+                                                      BasePaletteColor: =gTheme.Accent
+                                                      FontColor: =gTheme.AccentText
+                                                      FillPortions: =0
+                                                      AccessibleLabel: ="Session type"
+                                          - EdtSessMeta:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.events_delivery_method) & "  ·  " & Text(ThisItem.events_start_date_time, "h:mm AM/PM") & " – " & Text(ThisItem.events_end_date_time, "h:mm AM/PM")
+                                                Color: =gTheme.TextMuted
+                                                Size: =12
+                                                FillPortions: =0
+                                          - EdtSessLoc:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: '="Location: " & ThisItem.events_location & "  ·  Capacity: " & ThisItem.events_capacity'
+                                                Color: =gTheme.TextMuted
+                                                Size: =12
+                                                FillPortions: =0
+                                    - EdtSessOverlay:
+                                        Control: Classic/Button
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =112
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Text: =""
+                                          OnSelect: |-
+                                            =Set(gSessEdit, ThisItem);
+                                            Set(gDialogMode, "Edit");
+                                            Set(locSessionDialog, true)
+                        - EdtRegPanel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Visible: =gActiveTab = "Registrations"
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                            Children:
+                              - EdtRegHeaderRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutGap: =12
+                                  Children:
+                                    - EdtRegHeading:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Registrations"
+                                          Color: =gTheme.Text
+                                          Size: =20
+                                          FontWeight: =FontWeight.Semibold
+                                          FillPortions: =1
+                                    - EdtAddRegBtn:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="+ Registration"
+                                          Appearance: =ButtonAppearance.Primary
+                                          BasePaletteColor: =gTheme.Accent
+                                          Height: =44
+                                          Width: =180
+                                          FillPortions: =0
+                                          AccessibleLabel: ="Add a new registration"
+                                          OnSelect: |-
+                                            =Set(gRegEdit, Blank());
+                                            Set(gDialogMode, "New");
+                                            Set(locRegDialog, true)
+                              - EdtRegGallery:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    Items: =Filter(Registrations, events_Event.events_eventid = gSelectedEvent.events_eventid)
+                                    TemplateSize: =104
+                                    TemplatePadding: =8
+                                    Height: =Max(CountRows(Self.AllItems), 1) * Self.TemplateHeight
+                                    FillPortions: =0
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    AccessibleLabel: ="Registrations list"
+                                  Children:
+                                    - EdtRegCard:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =96
+                                          Fill: =gTheme.Surface
+                                          BorderColor: =gTheme.Border
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.Regular
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          PaddingTop: =12
+                                          PaddingBottom: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                        Children:
+                                          - EdtRegName:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =ThisItem.events_attendee_display_name
+                                                Color: =gTheme.Text
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                FillPortions: =0
+                                          - EdtRegEmail:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =ThisItem.events_attendee_email
+                                                Color: =gTheme.TextMuted
+                                                Size: =12
+                                                FillPortions: =0
+                                          - EdtRegBadgeRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =8
+                                              Children:
+                                                - EdtRegRsvpBadge:
+                                                    Control: Badge
+                                                    Properties:
+                                                      Content: =Text(ThisItem.events_rsvp_status)
+                                                      Appearance: ='BadgeCanvas.Appearance'.Filled
+                                                      BasePaletteColor: =gTheme.Accent
+                                                      FontColor: =gTheme.AccentText
+                                                      FillPortions: =0
+                                                      AccessibleLabel: ="RSVP status"
+                                                - EdtRegStatusBadge:
+                                                    Control: Badge
+                                                    Properties:
+                                                      Content: =Text(ThisItem.events_registration_status)
+                                                      Appearance: ='BadgeCanvas.Appearance'.Filled
+                                                      BasePaletteColor: =StatusColor(Text(ThisItem.events_registration_status))
+                                                      FontColor: =gTheme.AccentText
+                                                      FillPortions: =0
+                                                      AccessibleLabel: ="Registration status"
+                                                - EdtRegSpacer:
+                                                    Control: Rectangle
+                                                    Properties:
+                                                      FillPortions: =1
+                                                      Fill: =RGBA(0, 0, 0, 0)
+                                                - EdtRegDietaryIcon:
+                                                    Control: Icon
+                                                    Properties:
+                                                      Icon: ="Info"
+                                                      IconColor: =gTheme.TextMuted
+                                                      Width: =24
+                                                      Height: =24
+                                                      FillPortions: =0
+                                                      Visible: =!IsBlank(ThisItem.events_dietary_notes)
+                                                      Tooltip: ="Has dietary requirements"
+                                    - EdtRegOverlay:
+                                        Control: Classic/Button
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =96
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Text: =""
+                                          OnSelect: |-
+                                            =Set(gRegEdit, ThisItem);
+                                            Set(gDialogMode, "Edit");
+                                            Set(locRegDialog, true)
+                        - EdtSupplierPanel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Visible: =gActiveTab = "Suppliers"
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                            Children:
+                              - EdtSupplierHeaderRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutGap: =12
+                                  Children:
+                                    - EdtSupplierHeading:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Suppliers"
+                                          Color: =gTheme.Text
+                                          Size: =20
+                                          FontWeight: =FontWeight.Semibold
+                                          FillPortions: =1
+                                    - EdtAddSupplierBtn:
+                                        Control: ModernButton
+                                        Properties:
+                                          Text: ="+ Supplier"
+                                          Appearance: =ButtonAppearance.Primary
+                                          BasePaletteColor: =gTheme.Accent
+                                          Height: =44
+                                          Width: =160
+                                          FillPortions: =0
+                                          AccessibleLabel: ="Add a new supplier"
+                                          OnSelect: |-
+                                            =Set(gSupEdit, Blank());
+                                            Set(gDialogMode, "New");
+                                            Set(locSupplierDialog, true)
+                              - EdtSupplierGallery:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    Items: =Filter(Suppliers, events_Event.events_eventid = gSelectedEvent.events_eventid)
+                                    TemplateSize: =112
+                                    TemplatePadding: =8
+                                    Height: =Max(CountRows(Self.AllItems), 1) * Self.TemplateHeight
+                                    FillPortions: =0
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    AccessibleLabel: ="Suppliers list"
+                                  Children:
+                                    - EdtSupplierCard:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =104
+                                          Fill: =gTheme.Surface
+                                          BorderColor: =gTheme.Border
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.Regular
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =6
+                                          PaddingTop: =12
+                                          PaddingBottom: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                        Children:
+                                          - EdtSupplierName:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =ThisItem.events_company_name & "  ·  " & ThisItem.events_contact_person
+                                                Color: =gTheme.Text
+                                                Size: =16
+                                                FontWeight: =FontWeight.Semibold
+                                                FillPortions: =0
+                                          - EdtSupplierBadgeRow:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutGap: =8
+                                              Children:
+                                                - EdtSupplierTypeBadge:
+                                                    Control: Badge
+                                                    Properties:
+                                                      Content: =Text(ThisItem.events_supplier_type)
+                                                      Appearance: ='BadgeCanvas.Appearance'.Filled
+                                                      BasePaletteColor: =gTheme.Accent
+                                                      FontColor: =gTheme.AccentText
+                                                      FillPortions: =0
+                                                      AccessibleLabel: ="Supplier type"
+                                                - EdtSupplierReadinessBadge:
+                                                    Control: Badge
+                                                    Properties:
+                                                      Content: =Text(ThisItem.events_readiness_status)
+                                                      Appearance: ='BadgeCanvas.Appearance'.Filled
+                                                      BasePaletteColor: =StatusColor(Text(ThisItem.events_readiness_status))
+                                                      FontColor: =gTheme.AccentText
+                                                      FillPortions: =0
+                                                      AccessibleLabel: ="Readiness status"
+                                          - EdtSupplierConfirmed:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =If(Text(ThisItem.events_is_confirmed) = "Yes", "Confirmed", "Not confirmed")
+                                                Color: =gTheme.TextMuted
+                                                Size: =12
+                                                FillPortions: =0
+                                    - EdtSupplierOverlay:
+                                        Control: Classic/Button
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =104
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Text: =""
+                                          OnSelect: |-
+                                            =Set(gSupEdit, ThisItem);
+                                            Set(gDialogMode, "Edit");
+                                            Set(locSupplierDialog, true)
+                        - EdtFeedbackPanel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Visible: =gActiveTab = "Feedback"
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =12
+                            Children:
+                              - EdtFeedbackSummaryCard:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Fill: =gTheme.Surface
+                                    BorderColor: =gTheme.Border
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Regular
+                                    RadiusTopLeft: =16
+                                    RadiusTopRight: =16
+                                    RadiusBottomLeft: =16
+                                    RadiusBottomRight: =16
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =10
+                                    PaddingTop: =20
+                                    PaddingBottom: =20
+                                    PaddingLeft: =20
+                                    PaddingRight: =20
+                                  Children:
+                                    - EdtFeedbackHeading:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Feedback summary"
+                                          Color: =gTheme.Text
+                                          Size: =20
+                                          FontWeight: =FontWeight.Semibold
+                                          FillPortions: =0
+                                    - EdtFeedbackRating:
+                                        Control: ModernRating
+                                        Properties:
+                                          Default: |-
+                                            =If(EdtFeedbackGallery.AllItemsCount > 0, RoundUp(Average(EdtFeedbackGallery.AllItems, Value(events_overall_rating)), 0), 0)
+                                          Max: =5
+                                          Color: =gTheme.Accent
+                                          DisplayMode: =DisplayMode.View
+                                          FillPortions: =0
+                                          AccessibleLabel: ="Average overall rating"
+                                    - EdtFeedbackNps:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: |-
+                                            ="Average recommendation score: " & If(CountRows(Filter(Feedback, events_Event.events_eventid = gSelectedEvent.events_eventid)) > 0, Text(RoundUp(Average(Filter(Feedback, events_Event.events_eventid = gSelectedEvent.events_eventid), events_recommendation_score), 1)), "—")
+                                          Color: =gTheme.TextMuted
+                                          Size: =14
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =0
+                              - EdtFeedbackCommentsHeading:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Comments"
+                                    Color: =gTheme.Text
+                                    Size: =20
+                                    FontWeight: =FontWeight.Semibold
+                                    FillPortions: =0
+                              - EdtFeedbackGallery:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    Items: =Filter(Feedback, events_Event.events_eventid = gSelectedEvent.events_eventid)
+                                    TemplateSize: =110
+                                    TemplatePadding: =8
+                                    Height: =Max(CountRows(Self.AllItems), 1) * Self.TemplateHeight
+                                    FillPortions: =0
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    AccessibleLabel: ="Feedback comments list"
+                                  Children:
+                                    - EdtFeedbackCard:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.TemplateWidth
+                                          Height: =102
+                                          Fill: =gTheme.Surface
+                                          BorderColor: =gTheme.Border
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.Regular
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =6
+                                          PaddingTop: =12
+                                          PaddingBottom: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                        Children:
+                                          - EdtFeedbackAuthor:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =If(Text(ThisItem.events_is_anonymous) = "Yes", "Anonymous", ThisItem.events_name)
+                                                Color: =gTheme.Text
+                                                Size: =14
+                                                FontWeight: =FontWeight.Semibold
+                                                FillPortions: =0
+                                          - EdtFeedbackComment:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =ThisItem.events_comments_free_text
+                                                Color: =gTheme.TextMuted
+                                                Size: =12
+                                                AutoHeight: =false
+                                                Wrap: =true
+                                                FillPortions: =1
+      - EdtSessionDialogHost:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Visible: =locSessionDialog
+          Children:
+            - EdtSessBackdrop:
+                Control: Rectangle
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Fill: =gTheme.Overlay
+                  OnSelect: |-
+                    =Set(locSessionDialog, false);
+                    Set(gDialogMode, "")
+            - EdtSessDialogCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =560
+                  Height: =680
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                  Fill: =gTheme.Surface
+                  DropShadow: =DropShadow.ExtraBold
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - EdtSessDlgTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(gDialogMode = "New", "New Session", "Edit Session")
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        FillPortions: =0
+                  - EdtSessNameLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Session name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgName:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSessEdit.events_name
+                        Placeholder: ="Session name"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session name"
+                  - EdtSessTypeLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Session type"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgType:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Sessions].events_session_type)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Sessions].events_session_type), Value = gSessEdit.events_session_type)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session type"
+                  - EdtSessDeliveryLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Delivery method"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgDelivery:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Sessions].events_delivery_method)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Sessions].events_delivery_method), Value = gSessEdit.events_delivery_method)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Delivery method"
+                  - EdtSessStartLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Start date"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgStart:
+                      Control: ModernDatePicker
+                      Properties:
+                        DefaultDate: =gSessEdit.events_start_date_time
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session start date"
+                  - EdtSessEndLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="End date"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgEnd:
+                      Control: ModernDatePicker
+                      Properties:
+                        DefaultDate: =gSessEdit.events_end_date_time
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session end date"
+                  - EdtSessLocationLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Location"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgLocation:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSessEdit.events_location
+                        Placeholder: ="Location"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session location"
+                  - EdtSessCapacityLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Capacity"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgCapacity:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =Text(gSessEdit.events_capacity)
+                        Placeholder: ="Capacity"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Session capacity"
+                  - EdtSessDescLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Description"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSessDlgDesc:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSessEdit.events_description
+                        Placeholder: ="Description"
+                        Type: =TextInputType.Multiline
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        Height: =96
+                        FillPortions: =0
+                        AccessibleLabel: ="Session description"
+                  - EdtSessDlgFooter:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =12
+                        PaddingTop: =8
+                      Children:
+                        - EdtSessDlgCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              Appearance: =ButtonAppearance.Subtle
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              Color: =gTheme.Text
+                              AccessibleLabel: ="Cancel session dialog"
+                              OnSelect: |-
+                                =Set(locSessionDialog, false);
+                                Set(gDialogMode, "")
+                        - EdtSessDlgSave:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Save"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              AccessibleLabel: ="Save session"
+                              OnSelect: |-
+                                =If(gDialogMode = "New",
+                                    Patch(Sessions, Defaults(Sessions),
+                                      {
+                                        events_name: EdtSessDlgName.Text,
+                                        events_Event: gSelectedEvent,
+                                        events_session_type: EdtSessDlgType.Selected.Value,
+                                        events_delivery_method: EdtSessDlgDelivery.Selected.Value,
+                                        events_start_date_time: EdtSessDlgStart.SelectedDate,
+                                        events_end_date_time: EdtSessDlgEnd.SelectedDate,
+                                        events_location: EdtSessDlgLocation.Text,
+                                        events_capacity: Value(EdtSessDlgCapacity.Text),
+                                        events_description: EdtSessDlgDesc.Text
+                                      }),
+                                    Patch(Sessions, gSessEdit,
+                                      {
+                                        events_name: EdtSessDlgName.Text,
+                                        events_session_type: EdtSessDlgType.Selected.Value,
+                                        events_delivery_method: EdtSessDlgDelivery.Selected.Value,
+                                        events_start_date_time: EdtSessDlgStart.SelectedDate,
+                                        events_end_date_time: EdtSessDlgEnd.SelectedDate,
+                                        events_location: EdtSessDlgLocation.Text,
+                                        events_capacity: Value(EdtSessDlgCapacity.Text),
+                                        events_description: EdtSessDlgDesc.Text
+                                      })
+                                );
+                                Set(locSessionDialog, false);
+                                Set(gDialogMode, "")
+      - EdtRegDialogHost:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Visible: =locRegDialog
+          Children:
+            - EdtRegBackdrop:
+                Control: Rectangle
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Fill: =gTheme.Overlay
+                  OnSelect: |-
+                    =Set(locRegDialog, false);
+                    Set(gDialogMode, "")
+            - EdtRegDialogCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =560
+                  Height: =660
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                  Fill: =gTheme.Surface
+                  DropShadow: =DropShadow.ExtraBold
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - EdtRegDlgTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(gDialogMode = "New", "New Registration", "Edit Registration")
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        FillPortions: =0
+                  - EdtRegNameLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Registration name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgName:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gRegEdit.events_name
+                        Placeholder: ="Registration name"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Registration name"
+                  - EdtRegAttendeeLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Attendee display name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgAttendee:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gRegEdit.events_attendee_display_name
+                        Placeholder: ="Attendee display name"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Attendee display name"
+                  - EdtRegEmailLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Attendee email"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgEmail:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gRegEdit.events_attendee_email
+                        Placeholder: ="Attendee email"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Attendee email"
+                  - EdtRegRsvpLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="RSVP status"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgRsvp:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Registrations].events_rsvp_status)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Registrations].events_rsvp_status), Value = gRegEdit.events_rsvp_status)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="RSVP status"
+                  - EdtRegStatusLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Registration status"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgStatus:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Registrations].events_registration_status)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Registrations].events_registration_status), Value = gRegEdit.events_registration_status)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Registration status"
+                  - EdtRegDietaryLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Dietary notes"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgDietary:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gRegEdit.events_dietary_notes
+                        Placeholder: ="Dietary notes"
+                        Type: =TextInputType.Multiline
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        Height: =80
+                        FillPortions: =0
+                        AccessibleLabel: ="Dietary notes"
+                  - EdtRegAccessLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Accessibility notes"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtRegDlgAccess:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gRegEdit.events_accessibility_notes
+                        Placeholder: ="Accessibility notes"
+                        Type: =TextInputType.Multiline
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        Height: =80
+                        FillPortions: =0
+                        AccessibleLabel: ="Accessibility notes"
+                  - EdtRegDlgFooter:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =12
+                        PaddingTop: =8
+                      Children:
+                        - EdtRegDlgCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              Appearance: =ButtonAppearance.Subtle
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              Color: =gTheme.Text
+                              AccessibleLabel: ="Cancel registration dialog"
+                              OnSelect: |-
+                                =Set(locRegDialog, false);
+                                Set(gDialogMode, "")
+                        - EdtRegDlgSave:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Save"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              AccessibleLabel: ="Save registration"
+                              OnSelect: |-
+                                =If(gDialogMode = "New",
+                                    Patch(Registrations, Defaults(Registrations),
+                                      {
+                                        events_name: EdtRegDlgName.Text,
+                                        events_Event: gSelectedEvent,
+                                        events_attendee_display_name: EdtRegDlgAttendee.Text,
+                                        events_attendee_email: EdtRegDlgEmail.Text,
+                                        events_rsvp_status: EdtRegDlgRsvp.Selected.Value,
+                                        events_registration_status: EdtRegDlgStatus.Selected.Value,
+                                        events_dietary_notes: EdtRegDlgDietary.Text,
+                                        events_accessibility_notes: EdtRegDlgAccess.Text
+                                      }),
+                                    Patch(Registrations, gRegEdit,
+                                      {
+                                        events_name: EdtRegDlgName.Text,
+                                        events_attendee_display_name: EdtRegDlgAttendee.Text,
+                                        events_attendee_email: EdtRegDlgEmail.Text,
+                                        events_rsvp_status: EdtRegDlgRsvp.Selected.Value,
+                                        events_registration_status: EdtRegDlgStatus.Selected.Value,
+                                        events_dietary_notes: EdtRegDlgDietary.Text,
+                                        events_accessibility_notes: EdtRegDlgAccess.Text
+                                      })
+                                );
+                                Set(locRegDialog, false);
+                                Set(gDialogMode, "")
+      - EdtSupplierDialogHost:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Visible: =locSupplierDialog
+          Children:
+            - EdtSupplierBackdrop:
+                Control: Rectangle
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Fill: =gTheme.Overlay
+                  OnSelect: |-
+                    =Set(locSupplierDialog, false);
+                    Set(gDialogMode, "")
+            - EdtSupplierDialogCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =560
+                  Height: =680
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                  Fill: =gTheme.Surface
+                  DropShadow: =DropShadow.ExtraBold
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - EdtSupplierDlgTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(gDialogMode = "New", "New Supplier", "Edit Supplier")
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        FillPortions: =0
+                  - EdtSupplierNameLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Supplier name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgName:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_name
+                        Placeholder: ="Supplier name"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Supplier name"
+                  - EdtSupplierCompanyLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Company name"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgCompany:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_company_name
+                        Placeholder: ="Company name"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Company name"
+                  - EdtSupplierTypeLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Supplier type"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgType:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Suppliers].events_supplier_type)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Suppliers].events_supplier_type), Value = gSupEdit.events_supplier_type)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Supplier type"
+                  - EdtSupplierContactLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Contact person"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgContact:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_contact_person
+                        Placeholder: ="Contact person"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Contact person"
+                  - EdtSupplierEmailLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Contact email"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgEmail:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_contact_email
+                        Placeholder: ="Contact email"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Contact email"
+                  - EdtSupplierPhoneLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Contact phone"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgPhone:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_contact_phone
+                        Placeholder: ="Contact phone"
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Contact phone"
+                  - EdtSupplierReadinessLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Readiness status"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgReadiness:
+                      Control: ModernDropdown
+                      Properties:
+                        Items: =Choices([@Suppliers].events_readiness_status)
+                        ItemDisplayText: =ThisItem.Value
+                        Default: =LookUp(Choices([@Suppliers].events_readiness_status), Value = gSupEdit.events_readiness_status)
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        FillPortions: =0
+                        AccessibleLabel: ="Readiness status"
+                  - EdtSupplierRespLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Responsibilities"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgResponsibilities:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_responsibilities
+                        Placeholder: ="Responsibilities"
+                        Type: =TextInputType.Multiline
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        Height: =80
+                        FillPortions: =0
+                        AccessibleLabel: ="Responsibilities"
+                  - EdtSupplierNotesLbl:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Notes"
+                        Color: =gTheme.TextMuted
+                        Size: =12
+                        FillPortions: =0
+                  - EdtSupplierDlgNotes:
+                      Control: ModernTextInput
+                      Properties:
+                        Default: =gSupEdit.events_notes
+                        Placeholder: ="Notes"
+                        Type: =TextInputType.Multiline
+                        Fill: =gTheme.SurfaceAlt
+                        Color: =gTheme.Text
+                        BorderColor: =gTheme.Border
+                        Height: =80
+                        FillPortions: =0
+                        AccessibleLabel: ="Supplier notes"
+                  - EdtSupplierDlgFooter:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =12
+                        PaddingTop: =8
+                      Children:
+                        - EdtSupplierDlgCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              Appearance: =ButtonAppearance.Subtle
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              Color: =gTheme.Text
+                              AccessibleLabel: ="Cancel supplier dialog"
+                              OnSelect: |-
+                                =Set(locSupplierDialog, false);
+                                Set(gDialogMode, "")
+                        - EdtSupplierDlgSave:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Save"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Height: =44
+                              Width: =120
+                              FillPortions: =0
+                              AccessibleLabel: ="Save supplier"
+                              OnSelect: |-
+                                =If(gDialogMode = "New",
+                                    Patch(Suppliers, Defaults(Suppliers),
+                                      {
+                                        events_name: EdtSupplierDlgName.Text,
+                                        events_Event: gSelectedEvent,
+                                        events_company_name: EdtSupplierDlgCompany.Text,
+                                        events_supplier_type: EdtSupplierDlgType.Selected.Value,
+                                        events_contact_person: EdtSupplierDlgContact.Text,
+                                        events_contact_email: EdtSupplierDlgEmail.Text,
+                                        events_contact_phone: EdtSupplierDlgPhone.Text,
+                                        events_readiness_status: EdtSupplierDlgReadiness.Selected.Value,
+                                        events_responsibilities: EdtSupplierDlgResponsibilities.Text,
+                                        events_notes: EdtSupplierDlgNotes.Text
+                                      }),
+                                    Patch(Suppliers, gSupEdit,
+                                      {
+                                        events_name: EdtSupplierDlgName.Text,
+                                        events_company_name: EdtSupplierDlgCompany.Text,
+                                        events_supplier_type: EdtSupplierDlgType.Selected.Value,
+                                        events_contact_person: EdtSupplierDlgContact.Text,
+                                        events_contact_email: EdtSupplierDlgEmail.Text,
+                                        events_contact_phone: EdtSupplierDlgPhone.Text,
+                                        events_readiness_status: EdtSupplierDlgReadiness.Selected.Value,
+                                        events_responsibilities: EdtSupplierDlgResponsibilities.Text,
+                                        events_notes: EdtSupplierDlgNotes.Text
+                                      })
+                                );
+                                Set(locSupplierDialog, false);
+                                Set(gDialogMode, "")

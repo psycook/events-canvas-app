@@ -1,0 +1,48 @@
+# ---- Power Platform / Power Apps ----
+# Packed canvas app binaries (source of truth is the unpacked .pa.yaml files)
+*.msapp
+# pac CLI / solution build output
+bin/
+obj/
+out/
+.pac/
+PowerAppsTools*/
+# Editor state written by the canvas authoring tooling
+**/_EditorState.pa.yaml
+
+# ---- Temp / build artifacts ----
+*.tmp
+*.temp
+*.bak
+*.log
+*~
+
+# ---- Environment / secrets ----
+.env
+.env.*
+*.pfx
+appsettings.local.json
+
+# ---- Node (if tooling/scripts are added) ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Python (if scripts are added) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- Editor / IDE ----
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user

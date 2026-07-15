@@ -1,0 +1,545 @@
+Screens:
+  Dashboard:
+    Properties:
+      Fill: =gTheme.Bg
+      OnVisible: |-
+        =Set(gDialogMode, "")
+    Children:
+      - DshRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Fill: =gTheme.Bg
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - DshNavRail:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =240
+                  FillPortions: =0
+                  Fill: =gTheme.Surface
+                  BorderColor: =gTheme.Border
+                  BorderThickness: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =8
+                  PaddingTop: =20
+                  PaddingBottom: =20
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - DshNavTitleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0, 0, 0, 0)
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =10
+                        PaddingLeft: =8
+                      Children:
+                        - DshNavTitleIcon:
+                            Control: Icon
+                            Properties:
+                              Icon: =Icon.CalendarBlank
+                              IconColor: =gTheme.Accent
+                              Width: =28
+                              Height: =28
+                              FillPortions: =0
+                        - DshNavTitleText:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Events Organiser"
+                              Color: =gTheme.Text
+                              Size: =18
+                              FontWeight: =FontWeight.Bold
+                              VerticalAlign: =VerticalAlign.Middle
+                              FillPortions: =1
+                  - DshNavBtnDashboard:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Dashboard"
+                        Icon: ="Home"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =gTheme.Accent
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Dashboard"
+                        OnSelect: =Navigate(Dashboard)
+                  - DshNavBtnEvents:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Events"
+                        Icon: ="Calendar"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Events"
+                        OnSelect: =Navigate(EventsScreen)
+                  - DshNavBtnSpeakers:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Speakers"
+                        Icon: ="People"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Speakers"
+                        OnSelect: =Navigate(SpeakersScreen)
+                  - DshNavBtnVenues:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Venues"
+                        Icon: ="Location"
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Venues"
+                        OnSelect: =Navigate(VenuesScreen)
+                  - DshNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0, 0, 0, 0)
+                        LayoutDirection: =LayoutDirection.Vertical
+                  - DshNavThemeToggle:
+                      Control: ModernButton
+                      Properties:
+                        Text: =If(gDarkMode, "Light mode", "Dark mode")
+                        Icon: =If(gDarkMode, "Sunny", "ClearNight")
+                        Layout: =ButtonLayout.IconBefore
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Toggle light or dark theme"
+                        OnSelect: |-
+                          =Set(gDarkMode, !gDarkMode);
+                          Set(gTheme, If(gDarkMode, DarkPalette, LightPalette))
+            - DshContentColumn:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =1
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Fill: =gTheme.Bg
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =20
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =32
+                  PaddingRight: =32
+                Children:
+                  - DshHeaderTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Dashboard"
+                        Color: =gTheme.Text
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - DshHeaderSubtitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Welcome back"
+                        Color: =gTheme.TextMuted
+                        Size: =14
+                        FontWeight: =FontWeight.Normal
+                        Height: =22
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - DshKpiRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =132
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0, 0, 0, 0)
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =20
+                      Children:
+                        - DshKpiCardEvents:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =gTheme.Surface
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =6
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - DshKpiEventsIcon:
+                                  Control: Icon
+                                  Properties:
+                                    Icon: =Icon.CalendarBlank
+                                    IconColor: =gTheme.Accent
+                                    Width: =28
+                                    Height: =28
+                                    FillPortions: =0
+                              - DshKpiEventsNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountIf(Events, true))
+                                    Color: =gTheme.Text
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =38
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshKpiEventsCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Total events"
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                        - DshKpiCardUpcoming:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =gTheme.Surface
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =6
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - DshKpiUpcomingIcon:
+                                  Control: Icon
+                                  Properties:
+                                    Icon: =Icon.Clock
+                                    IconColor: =gTheme.Accent
+                                    Width: =28
+                                    Height: =28
+                                    FillPortions: =0
+                              - DshKpiUpcomingNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountRows(Filter(Events, events_start_date_time > Now())))
+                                    Color: =gTheme.Text
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =38
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshKpiUpcomingCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Upcoming events"
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                        - DshKpiCardRegistrations:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =gTheme.Surface
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =6
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - DshKpiRegIcon:
+                                  Control: Icon
+                                  Properties:
+                                    Icon: =Icon.People
+                                    IconColor: =gTheme.Accent
+                                    Width: =28
+                                    Height: =28
+                                    FillPortions: =0
+                              - DshKpiRegNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountIf(Registrations, true))
+                                    Color: =gTheme.Text
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =38
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshKpiRegCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Total registrations"
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                        - DshKpiCardSessions:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =gTheme.Surface
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =6
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - DshKpiSessionsIcon:
+                                  Control: Icon
+                                  Properties:
+                                    Icon: =Icon.DetailList
+                                    IconColor: =gTheme.Accent
+                                    Width: =28
+                                    Height: =28
+                                    FillPortions: =0
+                              - DshKpiSessionsNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountIf(Sessions, true))
+                                    Color: =gTheme.Text
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =38
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshKpiSessionsCaption:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Sessions"
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                  - DshUpcomingHeading:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Upcoming events"
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - DshUpcomingGallery:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =SortByColumns(Filter(Events, events_start_date_time > Now()), "events_start_date_time")
+                        WrapCount: =2
+                        TemplateSize: =150
+                        TemplatePadding: =16
+                        Height: =540
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0, 0, 0, 0)
+                        AccessibleLabel: ="Upcoming events list"
+                      Children:
+                        - DshEventCardBg:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth - 16
+                              Height: =Parent.TemplateHeight - 16
+                              Fill: =gTheme.Surface
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutGap: =6
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - DshEventCardName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.events_name
+                                    Color: =gTheme.Text
+                                    Size: =16
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =24
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshEventCardDate:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(ThisItem.events_start_date_time, "ddd d mmm yyyy")
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshEventCardVenue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.events_Venue.events_name
+                                    Color: =gTheme.TextMuted
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - DshEventCardBadge:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =Text(ThisItem.events_status)
+                                    Appearance: ='BadgeCanvas.Appearance'.Filled
+                                    BasePaletteColor: =StatusColor(Text(ThisItem.events_status))
+                                    FontColor: =RGBA(255, 255, 255, 1)
+                                    Height: =24
+                                    FillPortions: =0
+                                    AccessibleLabel: ="Event status " & Text(ThisItem.events_status)
+                        - DshEventCardButton:
+                            Control: Classic/Button
+                            Properties:
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth - 16
+                              Height: =Parent.TemplateHeight - 16
+                              Text: =""
+                              Fill: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              OnSelect: |-
+                                =Set(gSelectedEvent, ThisItem);
+                                Navigate(EventDetail)
+                  - DshQuickActionsHeading:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Quick actions"
+                        Color: =gTheme.Text
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - DshQuickActionsRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =52
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0, 0, 0, 0)
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =12
+                      Children:
+                        - DshQuickActionEvents:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="View events"
+                              Icon: ="Calendar"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Width: =180
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="View all events"
+                              OnSelect: =Navigate(EventsScreen)
+                        - DshQuickActionSpeakers:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Speakers"
+                              Icon: ="People"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =gTheme.Text
+                              Width: =180
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="View speakers"
+                              OnSelect: =Navigate(SpeakersScreen)
+                        - DshQuickActionVenues:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Venues"
+                              Icon: ="Location"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =gTheme.Text
+                              Width: =180
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="View venues"
+                              OnSelect: =Navigate(VenuesScreen)

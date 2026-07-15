@@ -1,0 +1,817 @@
+Screens:
+  VenuesScreen:
+    Properties:
+      Fill: =gTheme.Bg
+      OnVisible: |-
+        =Set(gDialogMode, "");
+        Set(locVenueDialog, false)
+    Children:
+      - VenRootContainer:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =0
+            Fill: =gTheme.Bg
+          Children:
+            # ---------------- NAV RAIL ----------------
+            - VenNavRail:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =240
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =8
+                  Fill: =gTheme.Surface
+                  BorderColor: =gTheme.Border
+                  BorderThickness: =1
+                  PaddingTop: =20
+                  PaddingBottom: =20
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - VenNavTitleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =40
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =8
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - VenNavTitleIcon:
+                            Control: Icon
+                            Properties:
+                              Icon: =Icon.CalendarBlank
+                              IconColor: =gTheme.Accent
+                              Width: =28
+                              Height: =28
+                              FillPortions: =0
+                              Tooltip: ="Events Organiser"
+                        - VenNavTitleText:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Events Organiser"
+                              Size: =18
+                              FontWeight: =FontWeight.Bold
+                              Color: =gTheme.Text
+                              FillPortions: =1
+                              Height: =28
+                  - VenNavDashboard:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Dashboard"
+                        Layout: =ButtonLayout.TextOnly
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Dashboard"
+                        OnSelect: =Navigate(Dashboard)
+                  - VenNavEvents:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Events"
+                        Layout: =ButtonLayout.TextOnly
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Events"
+                        OnSelect: =Navigate(EventsScreen)
+                  - VenNavSpeakers:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Speakers"
+                        Layout: =ButtonLayout.TextOnly
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Go to Speakers"
+                        OnSelect: =Navigate(SpeakersScreen)
+                  - VenNavVenues:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Venues"
+                        Layout: =ButtonLayout.TextOnly
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =gTheme.Accent
+                        Color: =gTheme.AccentText
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Venues, current screen"
+                        OnSelect: =Navigate(VenuesScreen)
+                  - VenNavSpacer:
+                      Control: Rectangle
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        BorderThickness: =0
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - VenNavThemeToggle:
+                      Control: ModernButton
+                      Properties:
+                        Text: =If(gDarkMode, "Light mode", "Dark mode")
+                        Layout: =ButtonLayout.TextOnly
+                        Appearance: =ButtonAppearance.Subtle
+                        Color: =gTheme.Text
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AccessibleLabel: ="Toggle light or dark theme"
+                        OnSelect: |-
+                          =Set(gDarkMode, !gDarkMode);
+                          Set(gTheme, If(gDarkMode, DarkPalette, LightPalette))
+            # ---------------- CONTENT COLUMN ----------------
+            - VenContentColumn:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =1
+                  Height: =Parent.Height
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =20
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  Fill: =gTheme.Bg
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =32
+                  PaddingRight: =32
+                Children:
+                  - VenHeaderRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =48
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutGap: =12
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - VenHeaderTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Venues"
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =gTheme.Text
+                              FillPortions: =1
+                              Height: =40
+                              VerticalAlign: =VerticalAlign.Middle
+                        - VenNewVenueButton:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="New Venue"
+                              Icon: ="Add"
+                              Layout: =ButtonLayout.IconBefore
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Color: =gTheme.AccentText
+                              Width: =160
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="Create a new venue"
+                              OnSelect: |-
+                                =Set(gVenEdit, Blank());
+                                Set(gDialogMode, "New");
+                                Set(locVenueDialog, true)
+                  - VenVenuesGallery:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Venues
+                        WrapCount: =2
+                        TemplateSize: =200
+                        TemplatePadding: =16
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(0,0,0,0)
+                        AccessibleLabel: ="Venue directory"
+                      Children:
+                        - VenVenueCard:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              X: =8
+                              Y: =8
+                              Width: =Parent.TemplateWidth - 16
+                              Height: =Parent.TemplateHeight - 16
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutGap: =6
+                              Fill: =gTheme.Surface
+                              BorderColor: =gTheme.Border
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.Regular
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              PaddingTop: =20
+                              PaddingBottom: =20
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                            Children:
+                              - VenCardVenueName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.events_name
+                                    Size: =16
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =gTheme.Text
+                                    Height: =24
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - VenCardVenueLocation:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.events_city & ", " & ThisItem.events_country
+                                    Size: =14
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =gTheme.TextMuted
+                                    Height: =20
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - VenCardVenueCapacity:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.events_total_capacity & " capacity · " & ThisItem.events_number_of_rooms & " rooms"
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =gTheme.TextMuted
+                                    Height: =18
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                              - VenCardFacilitiesRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Height: =32
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutGap: =8
+                                    Fill: =RGBA(0,0,0,0)
+                                  Children:
+                                    - VenFacilityParking:
+                                        Control: Badge
+                                        Properties:
+                                          Content: ="Parking"
+                                          Appearance: ='BadgeCanvas.Appearance'.Filled
+                                          BasePaletteColor: =gTheme.Accent
+                                          FontColor: =gTheme.AccentText
+                                          Height: =28
+                                          FillPortions: =0
+                                          Visible: =ThisItem.events_parking_available = 'Parking Available (Venues)'.Yes
+                                    - VenFacilityWifi:
+                                        Control: Badge
+                                        Properties:
+                                          Content: ="WiFi"
+                                          Appearance: ='BadgeCanvas.Appearance'.Filled
+                                          BasePaletteColor: =gTheme.Accent
+                                          FontColor: =gTheme.AccentText
+                                          Height: =28
+                                          FillPortions: =0
+                                          Visible: =ThisItem.events_wifi_available = 'WiFi Available (Venues)'.Yes
+                                    - VenFacilityAccessible:
+                                        Control: Badge
+                                        Properties:
+                                          Content: ="Accessible"
+                                          Appearance: ='BadgeCanvas.Appearance'.Filled
+                                          BasePaletteColor: =gTheme.Accent
+                                          FontColor: =gTheme.AccentText
+                                          Height: =28
+                                          FillPortions: =0
+                                          Visible: =!IsEmpty(ThisItem.events_accessibility_features)
+                        - VenCardClickTarget:
+                            Control: Classic/Button
+                            Properties:
+                              X: =8
+                              Y: =8
+                              Width: =Parent.TemplateWidth - 16
+                              Height: =Parent.TemplateHeight - 16
+                              Text: =""
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              OnSelect: |-
+                                =Set(gVenEdit, ThisItem);
+                                Set(gDialogMode, "Edit");
+                                Set(locVenueDialog, true)
+      # ---------------- VENUE DIALOG (screen-level overlay) ----------------
+      - VenDialogHost:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Fill: =RGBA(0,0,0,0)
+            Visible: =locVenueDialog
+          Children:
+            - VenDlgBackdrop:
+                Control: Rectangle
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Fill: =gTheme.Overlay
+                  OnSelect: |-
+                    =Set(locVenueDialog, false);
+                    Set(gDialogMode, "")
+            - VenDlgCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =560
+                  Height: =640
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =12
+                  Fill: =gTheme.Surface
+                  DropShadow: =DropShadow.ExtraBold
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - VenDlgTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(gDialogMode = "New", "New Venue", "Edit Venue")
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        Color: =gTheme.Text
+                        Height: =32
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                  - VenDlgFields:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =8
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        Fill: =RGBA(0,0,0,0)
+                        PaddingRight: =8
+                      Children:
+                        - VenCapName:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Venue name"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInName:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_name
+                              Placeholder: ="Venue name"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Venue name"
+                        - VenCapCode:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Venue code"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInCode:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_venue_code
+                              Placeholder: ="Venue code"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Venue code"
+                        - VenCapAddress:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Address"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInAddress:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_address
+                              Placeholder: ="Street address"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Address"
+                        - VenCapCity:
+                            Control: ModernText
+                            Properties:
+                              Text: ="City"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInCity:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_city
+                              Placeholder: ="City"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="City"
+                        - VenCapPostal:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Postal code"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInPostal:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_postal_code
+                              Placeholder: ="Postal code"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Postal code"
+                        - VenCapCountry:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Country"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInCountry:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_country
+                              Placeholder: ="Country"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Country"
+                        - VenCapCapacity:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Total capacity"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInCapacity:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =Text(gVenEdit.events_total_capacity)
+                              Placeholder: ="Total capacity"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Total capacity"
+                        - VenCapRooms:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Number of rooms"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInRooms:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =Text(gVenEdit.events_number_of_rooms)
+                              Placeholder: ="Number of rooms"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Number of rooms"
+                        - VenCapParking:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Parking available"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenDdParking:
+                            Control: ModernDropdown
+                            Properties:
+                              Items: =Choices([@Venues].events_parking_available)
+                              ItemDisplayText: =ThisItem.Value
+                              Default: =LookUp(Choices([@Venues].events_parking_available), Value = gVenEdit.events_parking_available)
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Parking available"
+                        - VenCapParkingNotes:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Parking notes"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInParkingNotes:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_parking_notes
+                              Placeholder: ="Parking notes"
+                              Type: =TextInputType.Multiline
+                              Color: =gTheme.Text
+                              Height: =88
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Parking notes"
+                        - VenCapTransit:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Public transit access"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInTransit:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_public_transit_access
+                              Placeholder: ="Public transit access"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Public transit access"
+                        - VenCapWifi:
+                            Control: ModernText
+                            Properties:
+                              Text: ="WiFi available"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenDdWifi:
+                            Control: ModernDropdown
+                            Properties:
+                              Items: =Choices([@Venues].events_wifi_available)
+                              ItemDisplayText: =ThisItem.Value
+                              Default: =LookUp(Choices([@Venues].events_wifi_available), Value = gVenEdit.events_wifi_available)
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="WiFi available"
+                        - VenCapAv:
+                            Control: ModernText
+                            Properties:
+                              Text: ="AV capabilities"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInAv:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_av_capabilities
+                              Placeholder: ="AV capabilities"
+                              Type: =TextInputType.Multiline
+                              Color: =gTheme.Text
+                              Height: =88
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="AV capabilities"
+                        - VenCapContactPerson:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Contact person"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInContactPerson:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_contact_person
+                              Placeholder: ="Contact person"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Contact person"
+                        - VenCapContactEmail:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Contact email"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInContactEmail:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_contact_email
+                              Placeholder: ="Contact email"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Contact email"
+                        - VenCapContactPhone:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Contact phone"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInContactPhone:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_contact_phone
+                              Placeholder: ="Contact phone"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Contact phone"
+                        - VenCapMapUrl:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Map URL"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenInMapUrl:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =gVenEdit.events_map_url
+                              Placeholder: ="Map URL"
+                              Color: =gTheme.Text
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Map URL"
+                        - VenCapActive:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Is active"
+                              Size: =12
+                              Color: =gTheme.TextMuted
+                              Height: =16
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                        - VenDdActive:
+                            Control: ModernDropdown
+                            Properties:
+                              Items: =Choices([@Venues].events_is_active)
+                              ItemDisplayText: =ThisItem.Value
+                              Default: =LookUp(Choices([@Venues].events_is_active), Value = gVenEdit.events_is_active)
+                              Height: =48
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AccessibleLabel: ="Is active"
+                  - VenDlgFooter:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =12
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - VenDlgCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              Layout: =ButtonLayout.TextOnly
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =gTheme.Text
+                              Width: =120
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="Cancel and close dialog"
+                              OnSelect: |-
+                                =Set(locVenueDialog, false);
+                                Set(gDialogMode, "")
+                        - VenDlgSave:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Save"
+                              Layout: =ButtonLayout.TextOnly
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =gTheme.Accent
+                              Color: =gTheme.AccentText
+                              Width: =120
+                              Height: =44
+                              FillPortions: =0
+                              AccessibleLabel: ="Save venue"
+                              OnSelect: |-
+                                =If(gDialogMode = "New",
+                                    Patch(Venues, Defaults(Venues), {
+                                        events_name: VenInName.Text,
+                                        events_venue_code: VenInCode.Text,
+                                        events_address: VenInAddress.Text,
+                                        events_city: VenInCity.Text,
+                                        events_postal_code: VenInPostal.Text,
+                                        events_country: VenInCountry.Text,
+                                        events_total_capacity: Value(VenInCapacity.Text),
+                                        events_number_of_rooms: Value(VenInRooms.Text),
+                                        events_parking_available: VenDdParking.Selected.Value,
+                                        events_parking_notes: VenInParkingNotes.Text,
+                                        events_public_transit_access: VenInTransit.Text,
+                                        events_wifi_available: VenDdWifi.Selected.Value,
+                                        events_av_capabilities: VenInAv.Text,
+                                        events_contact_person: VenInContactPerson.Text,
+                                        events_contact_email: VenInContactEmail.Text,
+                                        events_contact_phone: VenInContactPhone.Text,
+                                        events_map_url: VenInMapUrl.Text,
+                                        events_is_active: VenDdActive.Selected.Value
+                                    }),
+                                    Patch(Venues, gVenEdit, {
+                                        events_name: VenInName.Text,
+                                        events_venue_code: VenInCode.Text,
+                                        events_address: VenInAddress.Text,
+                                        events_city: VenInCity.Text,
+                                        events_postal_code: VenInPostal.Text,
+                                        events_country: VenInCountry.Text,
+                                        events_total_capacity: Value(VenInCapacity.Text),
+                                        events_number_of_rooms: Value(VenInRooms.Text),
+                                        events_parking_available: VenDdParking.Selected.Value,
+                                        events_parking_notes: VenInParkingNotes.Text,
+                                        events_public_transit_access: VenInTransit.Text,
+                                        events_wifi_available: VenDdWifi.Selected.Value,
+                                        events_av_capabilities: VenInAv.Text,
+                                        events_contact_person: VenInContactPerson.Text,
+                                        events_contact_email: VenInContactEmail.Text,
+                                        events_contact_phone: VenInContactPhone.Text,
+                                        events_map_url: VenInMapUrl.Text,
+                                        events_is_active: VenDdActive.Selected.Value
+                                    })
+                                );
+                                Set(locVenueDialog, false);
+                                Set(gDialogMode, "")

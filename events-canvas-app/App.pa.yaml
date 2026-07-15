@@ -1,0 +1,57 @@
+App:
+  Properties:
+    Theme: =PowerAppsTheme
+    StartScreen: =Dashboard
+    OnStart: |-
+      =Set(gDarkMode, false);
+      Set(gTheme, If(gDarkMode, DarkPalette, LightPalette));
+      Set(gDialogMode, "");
+      Set(gActiveTab, "Overview");
+      Set(gSelectedEvent, Blank());
+      Set(gEvtEdit, Defaults(Events));
+      Set(gSpkEdit, Defaults(Speakers));
+      Set(gVenEdit, Defaults(Venues));
+      Set(gSessEdit, Defaults(Sessions));
+      Set(gRegEdit, Defaults(Registrations));
+      Set(gSupEdit, Defaults(Suppliers))
+    Formulas: |-
+      =// ---- LIGHT palette (named-formula constant) ----
+      LightPalette = {
+        Bg: RGBA(247, 248, 251, 1),
+        Surface: RGBA(255, 255, 255, 1),
+        SurfaceAlt: RGBA(241, 243, 248, 1),
+        Text: RGBA(17, 24, 39, 1),
+        TextMuted: RGBA(107, 114, 128, 1),
+        Border: RGBA(228, 231, 237, 1),
+        Accent: RGBA(88, 80, 236, 1),
+        AccentText: RGBA(255, 255, 255, 1),
+        Overlay: RGBA(15, 17, 26, 0.55)
+      };
+
+      // ---- DARK palette (named-formula constant) ----
+      DarkPalette = {
+        Bg: RGBA(16, 18, 25, 1),
+        Surface: RGBA(27, 30, 40, 1),
+        SurfaceAlt: RGBA(36, 40, 52, 1),
+        Text: RGBA(236, 238, 244, 1),
+        TextMuted: RGBA(150, 157, 170, 1),
+        Border: RGBA(48, 52, 66, 1),
+        Accent: RGBA(88, 80, 236, 1),
+        AccentText: RGBA(255, 255, 255, 1),
+        Overlay: RGBA(6, 8, 14, 0.65)
+      };
+
+      // ---- Maps an event/generic status label to a semantic color ----
+      StatusColor(status: Text): Color =
+        Switch(
+          status,
+          "Draft", RGBA(107, 114, 128, 1),
+          "Planning", RGBA(217, 119, 6, 1),
+          "Ready", RGBA(37, 99, 235, 1),
+          "Published", RGBA(88, 80, 236, 1),
+          "In Progress", RGBA(13, 148, 136, 1),
+          "Completed", RGBA(22, 163, 74, 1),
+          "Closed", RGBA(71, 85, 105, 1),
+          "Archived", RGBA(148, 163, 184, 1),
+          RGBA(107, 114, 128, 1)
+        )
